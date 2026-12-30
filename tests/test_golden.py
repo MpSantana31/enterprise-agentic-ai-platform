@@ -1,4 +1,4 @@
-"""Testes do golden set D1 — Projeto 3 Eval.
+"""Testes do golden set — Enterprise Agentic AI Platform.
 
 Execução: pytest -q (ou make validate-golden).
 """

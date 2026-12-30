@@ -1,4 +1,4 @@
-"""Valida o golden set D1 contra o schema e as regras do sprint.
+"""Valida o golden set contra o schema e as regras de qualidade.
 
 Uso: python3 scripts/validate_golden.py
 Também importado por tests/test_golden.py.
@@ -57,6 +57,19 @@ def corpus_sources() -> set[str]:
     return sources
 
 
+def check_synthetic_provenance() -> None:
+    """Proveniência sintética: todo documento declara o domínio fictício e o dataset não aponta para fontes externas."""
+    marker = "dominio: Atlas Operations (empresa fictícia)"
+    for path in sorted(DOCS_DIR.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        assert marker in text, f"documento sem declaração de domínio sintético: {path.name}"
+    for path in [GOLDEN, DEV, HELD_OUT, *sorted(DOCS_DIR.glob("*.md"))]:
+        text = path.read_text(encoding="utf-8")
+        assert "http://" not in text and "https://" not in text, (
+            f"referência externa em arquivo do dataset: {path.relative_to(ROOT)}"
+        )
+
+
 def validate() -> dict:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
@@ -112,15 +125,7 @@ def validate() -> dict:
     dev_error_classes = {r["target_error_class"] for r in dev_rows if r["target_error_class"]}
     assert dev_error_classes == ERROR_CLASSES, f"dev set não cobre as 5 classes: {sorted(dev_error_classes)}"
 
-    for path in ROOT.rglob("*"):
-        if any(part in {".git", "__pycache__", ".pytest_cache"} for part in path.parts):
-            continue
-        if path == Path(__file__).resolve():
-            continue  # o próprio validador contém o termo na checagem de vazamento
-        if path.is_file() and path.suffix in {".py", ".md", ".json", ".jsonl", ".toml", ".txt", ""}:
-            assert "AboveMap" not in path.read_text(encoding="utf-8", errors="replace"), (
-                f"referência a AboveMap em arquivo público: {path.relative_to(ROOT)}"
-            )
+    check_synthetic_provenance()
 
     return {
         "total": len(rows),

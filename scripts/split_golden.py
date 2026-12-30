@@ -83,13 +83,13 @@ def main() -> None:
     )
 
     MANIFEST.write_text(
-        f"""# MANIFEST — Golden set D1 (Projeto 3 · Eval)
+        f"""# MANIFEST — Golden Set
 
 ## Proveniência e etiquetas
 
-- **Domínio (premissa):** Atlas Operations, empresa fictícia de suporte operacional e processamento documental. Regras, valores, prazos e cláusulas são **premissas** sintéticas, com a mesma estrutura exigida pelo vault: documento, pergunta e fonte esperada, sem dado de cliente em repo público.
+- **Domínio (premissa):** Atlas Operations, empresa fictícia de suporte operacional e processamento documental. Regras, valores, prazos e cláusulas são **premissas** sintéticas, com a mesma estrutura: documento, pergunta e fonte esperada; nenhum dado de cliente real.
 - **Medido:** contagens, splits e checksums abaixo são valores medidos sobre os arquivos versionados neste repo.
-- **Estimado:** alvo de 200 casos para ±5pp fica registrado como próximo passo (fora do escopo do sprint D1–D5).
+- **Estimado:** alvo de 200 casos para ±5pp fica registrado como próximo passo (fora do escopo atual).
 
 ## Composição (medido)
 
@@ -103,7 +103,7 @@ def main() -> None:
 - Algoritmo: ordenar IDs por categoria, `random.Random({SEED}).shuffle(ids)`, primeiros N para `dev`, restantes para `held_out`.
 - `N` por categoria: `{DEV_PER_CATEGORY}`.
 - Arquivo canônico: `golden.jsonl`. `dev.jsonl` e `held_out.jsonl` são derivados e não devem ser editados à mão.
-- Durante D2–D4, **somente `dev.jsonl`** é usado para calibração do juiz, ajustes e regressão. `held_out.jsonl` permanece **intocado**.
+- Durante calibração, ajustes e regressão, **somente `dev.jsonl`** é usado. `held_out.jsonl` permanece **intocado**.
 
 ## Integridade (medido)
 

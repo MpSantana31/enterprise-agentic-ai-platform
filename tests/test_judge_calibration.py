@@ -1,4 +1,4 @@
-"""Testes do D2 — rubric, rótulos, juiz e calibração."""
+"""Testes do juiz — rubric, rótulos, execução e calibração."""
 
 from __future__ import annotations
 

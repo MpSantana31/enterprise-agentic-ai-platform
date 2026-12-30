@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://atlas-operations.example/eval/golden.schema.json",
-  "title": "Golden Set Case — Projeto 3 Eval D1",
+  "title": "Golden Set Case — Enterprise Agentic AI Platform",
   "description": "Um caso por linha em dataset/eval/golden.jsonl. Domínio 100% sintético (Atlas Operations).",
   "type": "object",
   "additionalProperties": false,

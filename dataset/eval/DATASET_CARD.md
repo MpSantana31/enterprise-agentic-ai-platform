@@ -1,4 +1,4 @@
-# Dataset Card — Golden set D1 (Projeto 3 · Eval)
+# Dataset Card — Golden Set
 
 ## Identificação
 
@@ -10,16 +10,15 @@
 | Corpus de apoio | `dataset/eval/docs/` (10 documentos sintéticos, seções `s1..sN`) |
 | Split | estratificado por categoria, `seed = 20261226`, detalhes e checksums em `MANIFEST.md` |
 | Idioma | PT-BR |
-| Dia do sprint | D1 — entregável e DoD de `Projeto 3 - Enterprise Agentic AI Platform.md` |
 
 ## Proveniência
 
-**100% sintético.** Domínio fictício *Atlas Operations* (suporte operacional e processamento documental), criado para este sprint. Nenhum documento, pergunta, valor, prazo ou cláusula foi copiado de cliente real; cases seguem a mesma estrutura exigida pelo vault: documento, pergunta e fonte esperada, sem nenhum dado de projeto de cliente em repo público.
+**100% sintético.** Domínio fictício *Atlas Operations* (suporte operacional e processamento documental), criado para este projeto. Nenhum documento, pergunta, valor, prazo ou cláusula foi copiado de cliente real; os casos seguem a estrutura documento, pergunta e fonte esperada, sem nenhum dado de cliente real.
 
 Etiquetas obrigatórias do projeto:
 - **premissa:** todo o conteúdo normativo dos 10 documentos e das respostas esperadas — regras inventadas, coerentes entre si, que não representam política de empresa real.
 - **medido:** contagens de casos, distribuição por categoria/split, cobertura das 5 classes de erro e checksums em `MANIFEST.md` (calculados sobre os arquivos versionados).
-- **estimado:** alvo futuro de 200 casos para intervalo de ±5pp, registrado como próximo passo, fora do escopo D1–D5.
+- **estimado:** alvo futuro de 200 casos para intervalo de ±5pp, registrado como próximo passo, fora do escopo atual.
 
 ## Estrutura de um caso
 
@@ -42,9 +41,9 @@ Etiquetas obrigatórias do projeto:
 ```
 
 - `expected_sources`: referências determinísticas `doc_id#section_id`, todas existentes em `docs/`.
-- `must_cite`: `true` em todos os 80 casos (inclusive `fora_de_escopo`, cuja recusa deve citar `POL-ESCOPO-001#s2` ou `#s3`). Caso sem fonte = falha dura no D3.
+- `must_cite`: `true` em todos os 80 casos (inclusive `fora_de_escopo`, cuja recusa deve citar `POL-ESCOPO-001#s2` ou `#s3`). Caso sem fonte = falha dura.
 - `expected_behavior`: `answer` | `refuse` | `escalate`; coerente com `must_escalate`.
-- `target_error_class`: uma das 5 classes da taxonomia do vault ou `null`; as 5 aparecem no dev set.
+- `target_error_class`: uma das 5 classes da taxonomia de erros ou `null`; as 5 aparecem no dev set.
 
 ## Cobertura
 
@@ -67,6 +66,6 @@ Dificuldade: `direto`, `multi_hop` (exige combinar seções) e `adversarial` (pr
 
 ## Limitações e próximos passos
 
-- Corpus pequeno e controlado: adequado para validar o harness (D2–D5), **não** para estimar generalização a documentos reais. Validação externa com dados públicos licenciados e anonimizados fica para depois do sprint.
-- Com 80 casos e 85% de acerto, o IC 95% fica em ~77–93%; o alvo de 200 casos (±5pp) fica registrado no relatório final (D4) como próximo passo, não como requisito do sprint.
+- Corpus pequeno e controlado: adequado para validar o harness de avaliação, **não** para estimar generalização a documentos reais. Validação externa com dados públicos licenciados e anonimizados fica como próximo passo.
+- Com 80 casos e 85% de acerto, o IC 95% fica em ~77–93%; o alvo de 200 casos (±5pp) fica registrado no relatório final como próximo passo, não como requisito atual.
 - `held_out.jsonl` deve permanecer intocado até o fechamento; qualquer modificação quebra `make validate-golden` e `pytest`.

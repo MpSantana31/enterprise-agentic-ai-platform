@@ -1,0 +1,23 @@
+{
+  "n": 50,
+  "task_success_rate": 0.7,
+  "judge_approved_count": 35,
+  "faithfulness_rate": 0.94,
+  "faithfulness_mean": 4.8,
+  "completeness_mean": 4.72,
+  "citation_mean": 4.42,
+  "must_cite_violations": 0,
+  "retrieval_recall_at_k": 0.73,
+  "retrieval_hit_rate": 0.56,
+  "behavior_match_rate": 0.72,
+  "human_escalation_rate": 0.06,
+  "tool_success_rate": 0.0,
+  "tool_cases": 1,
+  "latency_ms_p50": 2896.8,
+  "latency_ms_p95": 4113.4,
+  "target_tokens_mean": 984.6,
+  "judge_tokens_mean": 3987.3,
+  "target_tokens_total": 49228,
+  "judge_tokens_total": 199363,
+  "cached_cases": 0
+}

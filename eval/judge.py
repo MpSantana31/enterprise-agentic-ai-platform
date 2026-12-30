@@ -1,4 +1,4 @@
-"""Juiz LLM do D2 — avalia 30 respostas candidatas pela rubric 1-5, temperature 0.
+"""Juiz LLM — avalia 30 respostas candidatas pela rubric 1-5, temperature 0.
 
 Uso:
     EVAL_LLM_MODEL=qwen4-35b-a3b-abliterated python3 eval/judge.py
@@ -10,6 +10,7 @@ Nenhum resultado é fabricado: se o provedor falhar, o comando termina com erro.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -19,7 +20,10 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / ".env")
 EVAL_DIR = ROOT / "dataset" / "eval"
 DOCS_DIR = EVAL_DIR / "docs"
 CAL_DIR = EVAL_DIR / "calibration"
@@ -29,8 +33,8 @@ RESPONSES = CAL_DIR / "responses.jsonl"
 OUTPUT = CAL_DIR / "judge_labels.jsonl"
 MANIFEST = ROOT / "eval" / "calibration_manifest.md"
 
-DEFAULT_BASE_URL = "https://uncensoredlabs.dev/v1"
-DEFAULT_MODEL = "qwen4-35b-a3b-abliterated"
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEFAULT_MODEL = "gpt-4o-mini"
 TEMPERATURE = 0
 SEED = 20261228
 SOURCE_RE = re.compile(r"^[A-Z0-9-]+#s[0-9]+$")
@@ -139,11 +143,20 @@ def call_llm(prompt: str, base_url: str, model: str, api_key: str) -> tuple[dict
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Executa o juiz LLM sobre as respostas candidatas de calibração.")
+    parser.add_argument("--refresh", action="store_true", help="ignora vereditos já salvos e reexecuta tudo")
+    args = parser.parse_args()
+
     base_url = os.environ.get("EVAL_LLM_BASE_URL", DEFAULT_BASE_URL)
     model = os.environ.get("EVAL_LLM_MODEL", DEFAULT_MODEL)
-    api_key = os.environ.get("EVAL_LLM_API_KEY") or os.environ.get("UNCENSOREDLABS_API_KEY")
+    api_key = (
+        os.environ.get("EVAL_LLM_API_KEY")
+        or os.environ.get("OPENAI_API_KEY")
+        or os.environ.get("LLM_API_KEY")
+        or os.environ.get("UNCENSOREDLABS_API_KEY")
+    )
     if not api_key:
-        raise SystemExit("EVAL_LLM_API_KEY ou UNCENSOREDLABS_API_KEY não definida no ambiente")
+        raise SystemExit("EVAL_LLM_API_KEY, OPENAI_API_KEY ou LLM_API_KEY não definida no ambiente")
 
     rubric = RUBRIC.read_text(encoding="utf-8")
     corpus = load_corpus()
@@ -151,7 +164,7 @@ def main() -> None:
     responses = {r["id"]: r["response"] for r in read_jsonl(RESPONSES)}
     assert len(sample) == 30 and set(responses) == {r["id"] for r in sample}
 
-    results = read_jsonl(OUTPUT) if OUTPUT.exists() else []
+    results = [] if args.refresh or not OUTPUT.exists() else read_jsonl(OUTPUT)
     done = {r["id"] for r in results}
     assert all(cid in {c["id"] for c in sample} for cid in done)
     print(f"retomando: {len(done)}/30 já avaliados", flush=True)
@@ -196,7 +209,7 @@ def main() -> None:
 
     sample_hash = hashlib.sha256(SAMPLE.read_bytes()).hexdigest()
     MANIFEST.write_text(
-        f"""# Manifesto de Calibração do Juiz — D2
+        f"""# Manifesto de Calibração do Juiz
 
 ## Amostra
 

@@ -1,4 +1,4 @@
-# Manifesto de Calibração do Juiz — D2
+# Manifesto de Calibração do Juiz
 
 ## Amostra
 
@@ -10,7 +10,7 @@
 
 ## Execução do juiz
 
-- Base URL: `https://uncensoredlabs.dev/v1` · modelo: `qwen4-35b-a3b-abliterated` (medido: configurado no ambiente).
+- Base URL: `https://api.openai.com/v1` · modelo: `gpt-4o-mini` (medido: configurado no ambiente).
 - `temperature: 0` · `seed: 20261228` · `max_tokens: 2500` · sem tool calling, apenas chat/completions.
 - Cegueira: o prompt contém somente rubric, corpus (`docs/`), pergunta e resposta candidata.
 - Hash do prompt por caso: registrado em `judge_labels.jsonl` (`prompt_sha256`).

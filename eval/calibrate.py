@@ -78,10 +78,10 @@ def bootstrap_kappa_ci(
 
 def band(k: float) -> tuple[str, str]:
     if k >= 0.6:
-        return "JUIZ APROVADO", "κ ≥ 0,6: veredito do juiz pode servir de evidência em D3/D4."
+        return "JUIZ APROVADO", "κ ≥ 0,6: veredito do juiz pode servir de evidência nas métricas de avaliação."
     if k >= 0.4:
         return "INCONCLUSIVO", "0,4 ≤ κ < 0,6: não usar o juiz como evidência; refinar rubric e recalibrar, registrando o número."
-    return "JUIZ REPROVADO", "κ < 0,4: juiz reprovou — isso também é resultado; D3 segue de pé com checagens determinísticas."
+    return "JUIZ REPROVADO", "κ < 0,4: juiz reprovou — isso também é resultado; a regressão segue com checagens determinísticas (must_cite, comportamento esperado e comparação com a resposta de referência)."
 
 
 def main() -> None:
@@ -126,7 +126,7 @@ def main() -> None:
     tokens = [judge[cid]["prompt_tokens_medido"] + judge[cid]["completion_tokens_medido"] for cid in sample_ids]
 
     lines = [
-        "# Relatório de Calibração do Juiz — D2",
+        "# Relatório de Calibração do Juiz",
         "",
         "> Fonte: `dataset/eval/calibration/human_labels.jsonl` × `judge_labels.jsonl` (30 casos do `dev.jsonl`, `held_out.jsonl` intocado). Rubric em `eval/rubric.md`; parâmetros em `eval/calibration_manifest.md`.",
         "",
@@ -147,7 +147,7 @@ def main() -> None:
         "",
         f"**{status}** — {action}",
         "",
-        "Bandas do vault: κ ≥ 0,6 aprovado · 0,4 ≤ κ < 0,6 inconclusivo · κ < 0,4 juiz reprovou (também é resultado).",
+        "Critérios de decisão: κ ≥ 0,6 aprovado · 0,4 ≤ κ < 0,6 inconclusivo · κ < 0,4 juiz reprovou (também é resultado).",
         "",
         "## Weighted κ por dimensão (1–5, pesos lineares)",
         "",
@@ -181,11 +181,11 @@ def main() -> None:
         "",
         "## Proveniência e limites",
         "",
-        "- **Rótulos de referência (premissa / rascunho autoral):** as 30 notas em `human_labels.jsonl` foram escritas seguindo `eval/rubric.md`, mas **ainda não conferidas uma a uma pelo Marcos**. Para que o número seja estritamente *humano × juiz*, revisar os 30 rótulos e rerodar `python3 eval/calibrate.py`.",
+        "- **Rótulos de referência (premissa / rascunho autoral):** as 30 notas em `human_labels.jsonl` foram escritas seguindo `eval/rubric.md`, mas **ainda não conferidas manualmente uma a uma**. Para que o número seja estritamente *humano × juiz*, revisar os 30 rótulos e rerodar `python3 eval/calibrate.py`.",
         "- **Candidatas (premissa):** 30 respostas controladas/sintéticas construídas a partir do `dev.jsonl`, com 14 aprovadas e 16 reprovadas para balancear prevalência e evitar κ deprimido por desequilíbrio de classe.",
         "- **Medido:** κ, concordância, matriz de confusão, notas, tokens e latência.",
         "- **Estimado:** intervalos bootstrap/Wilson reportados acima.",
-        "- **Custo em USD:** `nao_disponivel` — o provedor não informou preço neste ambiente; o insumo de custo para D4 fica registrado em tokens e latência.",
+        "- **Custo em USD:** `nao_disponivel` — o provedor não informou preço neste ambiente; o custo por tarefa fica registrado em tokens e latência.",
         "",
         "## Reprodução",
         "",
